@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+
+<title>My Personal Wallet</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f4f9;
+    min-height: 100vh;
+    color: #172033;
+}
+
+.container {
+    max-width: 480px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0 30px;
+}
+
+.header h2 {
+    font-size: 23px;
+}
+
+.profile {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #172c50;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.wallet-card {
+    background: linear-gradient(135deg,#142c52,#1765a5);
+    color: white;
+    border-radius: 22px;
+    padding: 27px 23px;
+    box-shadow: 0 12px 25px #16385c30;
+}
+
+.wallet-card p {
+    color: #d5e6ff;
+    font-size: 14px;
+}
+
+.balance {
+    font-size: 35px;
+    font-weight: bold;
+    margin: 17px 0 25px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-bottom span {
+    font-size: 13px;
+    color: #d5e6ff;
+}
+
+.actions {
+    margin-top: 27px;
+}
+
+.actions h3 {
+    margin-bottom: 15px;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.action {
+    background: white;
+    border-radius: 17px;
+    padding: 22px 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.action-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.action h4 {
+    font-size: 15px;
+}
+
+.history-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    border: none;
+    border-radius: 14px;
+    background: #1765a5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.install-btn {
+    width: 100%;
+    margin-top: 13px;
+    padding: 15px;
+    border: 1px solid #1765a5;
+    border-radius: 14px;
+    background: white;
+    color: #1765a5;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #8791a2;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>My Wallet 👋</h2>
+        <div class="profile">👤</div>
+    </div>
+
+    <div class="wallet-card">
+        <p>My Total Balance</p>
+
+        <div class="balance">
+            ৳ 0.00
+        </div>
+
+        <div class="card-bottom">
+            <span>PERSONAL WALLET</span>
+            <span>•••• 2026</span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <h3>Quick Actions</h3>
+
+        <div class="action-grid">
+
+            <div class="action">
+                <div class="action-icon">➕</div>
+                <h4>Add Money</h4>
+            </div>
+
+            <div class="action">
+                <div class="action-icon">➖</div>
+                <h4>Withdraw</h4>
+            </div>
+
+            <div class="action">
+                <div class="action-icon">💸</div>
+                <h4>Send Money</h4>
+            </div>
+
+            <div class="action">
+                <div class="action-icon">📊</div>
+                <h4>My Balance</h4>
+            </div>
+
+        </div>
+    </div>
+
+    <button class="history-btn"
+    onclick="window.location.href='dashboard.html'">
+        📜 Show My History
+    </button>
+
+    <button class="install-btn" id="installBtn" style="display:none;">
+        📲 Install My Wallet
+    </button>
+
+    <div class="footer">
+        My Personal Wallet © 2026
+    </div>
+
+</div>
+
+<script>
+let installPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    document.getElementById('installBtn').style.display = 'block';
+});
+
+document.getElementById('installBtn').addEventListener('click', async () => {
+    if (!installPrompt) return;
+
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+});
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+    });
+}
+</script>
+
+</body>
+</html>
