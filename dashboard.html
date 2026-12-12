@@ -4,10 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1424">
-<title>My Wallet Dashboard</title>
+<meta name="theme-color" content="#f4f7fb">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1424'/%3E%3Ctext x='50' y='70' font-size='65' text-anchor='middle' fill='%2329dfae'%3EW%3C/text%3E%3C/svg%3E">
+<title>Personal Wallet Dashboard</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231c70d1'/%3E%3Ctext x='50' y='70' font-size='65' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
 
 <style>
 * {
@@ -18,8 +19,8 @@
 }
 
 body {
-    background:#0b1424;
-    color:#fff;
+    background:#f4f7fb;
+    color:#172033;
     min-height:100vh;
 }
 
@@ -36,43 +37,45 @@ body {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin:12px 0 28px;
+    margin:10px 0 27px;
     position:relative;
 }
 
 .header h2 {
-    font-size:23px;
+    font-size:24px;
+    font-weight:750;
 }
 
 .header p {
     font-size:13px;
-    color:#8d9bb0;
+    color:#8993a4;
     margin-top:6px;
 }
 
 .menu-btn {
     width:43px;
     height:43px;
-    border:1px solid #29384e;
-    background:#17243a;
-    color:white;
+    background:white;
+    border:1px solid #e6eaf0;
     border-radius:13px;
     font-size:25px;
+    color:#25334a;
     cursor:pointer;
+    box-shadow:0 3px 10px #00000008;
 }
 
 .menu-popup {
     display:none;
     position:absolute;
-    top:52px;
+    top:53px;
     left:0;
-    width:190px;
-    background:#19263b;
-    border:1px solid #35445a;
-    border-radius:13px;
+    width:195px;
     padding:8px;
-    z-index:20;
-    box-shadow:0 10px 30px #0008;
+    background:white;
+    border:1px solid #e7ebf2;
+    border-radius:14px;
+    z-index:30;
+    box-shadow:0 10px 30px #0002;
 }
 
 .menu-popup.show {
@@ -83,100 +86,148 @@ body {
     display:block;
     width:100%;
     padding:13px;
-    text-align:left;
-    background:none;
-    color:white;
     border:0;
+    background:white;
+    color:#25334a;
+    text-align:left;
     border-radius:8px;
+    font-size:14px;
     cursor:pointer;
 }
 
 .menu-popup button:hover {
-    background:#293950;
+    background:#f1f5fa;
 }
 
-/* CARDS */
+/* CARD SLIDER */
 
-.cards-area {
+.slider-section {
+    margin-top:10px;
+}
+
+.slider {
     position:relative;
-    height:255px;
-    margin:15px 0 30px;
-}
-
-.wallet-card {
-    position:absolute;
     width:100%;
-    height:205px;
-    border-radius:22px;
-    padding:24px;
-    cursor:pointer;
-    transition:all .35s ease;
-    box-shadow:0 15px 30px #0004;
-    border:1px solid #ffffff18;
+    height:215px;
+    overflow:hidden;
+    border-radius:23px;
+    touch-action:pan-y;
 }
 
-.wallet-card h3 {
+.slide {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    padding:25px;
+    border-radius:23px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(100%);
+    transition:transform .35s ease, opacity .3s ease;
+    pointer-events:none;
+}
+
+.slide.active {
+    opacity:1;
+    visibility:visible;
+    transform:translateX(0);
+    pointer-events:auto;
+}
+
+.slide.prev {
+    transform:translateX(-100%);
+}
+
+.slide.next {
+    transform:translateX(100%);
+}
+
+.balance-slide {
+    background:linear-gradient(135deg,#2376d2,#164b9b);
+    color:white;
+}
+
+.due-slide {
+    background:linear-gradient(135deg,#ed9b45,#c46b25);
+    color:white;
+}
+
+.used-slide {
+    background:linear-gradient(135deg,#20a67c,#08765b);
+    color:white;
+}
+
+.card-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.card-label {
     font-size:17px;
-    font-weight:500;
+    font-weight:600;
 }
 
-.wallet-card .amount {
-    font-size:36px;
+.card-icon {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:#ffffff27;
+    font-size:22px;
+}
+
+.card-amount {
+    font-size:37px;
     font-weight:bold;
-    margin-top:25px;
     letter-spacing:-1px;
+    overflow-wrap:anywhere;
 }
 
-.wallet-card .card-bottom {
-    margin-top:25px;
+.card-bottom {
+    display:flex;
+    justify-content:space-between;
     font-size:12px;
-    opacity:.8;
-}
-
-.balance-card {
-    background:linear-gradient(135deg,#174e83,#1877b9);
-}
-
-.due-card {
-    background:linear-gradient(135deg,#70401d,#b96b27);
-}
-
-.used-card {
-    background:linear-gradient(135deg,#126447,#199b73);
-}
-
-.wallet-card.active {
-    z-index:3;
-    top:0;
-    transform:scale(1);
-}
-
-.wallet-card.second {
-    z-index:2;
-    top:22px;
-    transform:scale(.94);
     opacity:.85;
 }
 
-.wallet-card.third {
-    z-index:1;
-    top:42px;
-    transform:scale(.88);
-    opacity:.65;
+.slider-dots {
+    display:flex;
+    justify-content:center;
+    gap:9px;
+    margin-top:15px;
 }
 
-.card-hint {
-    text-align:center;
-    color:#8795a9;
-    font-size:12px;
-    margin-top:5px;
+.dot {
+    width:9px;
+    height:9px;
+    border:0;
+    border-radius:20px;
+    background:#cbd3df;
+    cursor:pointer;
+    transition:.3s;
 }
 
-/* QUICK ACTIONS */
+.dot.active {
+    width:25px;
+    background:#2878d0;
+}
+
+/* ACTIONS */
 
 .section-title {
     font-size:18px;
+    font-weight:700;
     margin-bottom:16px;
+}
+
+.actions-section {
+    margin-top:30px;
 }
 
 .actions {
@@ -186,13 +237,13 @@ body {
 }
 
 .action {
-    background:#17243a;
-    border:1px solid #28374e;
-    padding:19px 13px;
-    border-radius:16px;
-    cursor:pointer;
-    color:white;
+    border:1px solid #e8edf3;
+    background:white;
+    border-radius:17px;
+    padding:19px 14px;
     text-align:left;
+    cursor:pointer;
+    box-shadow:0 4px 15px #00000005;
     transition:.2s;
 }
 
@@ -200,32 +251,54 @@ body {
     transform:scale(.96);
 }
 
-.action .emoji {
-    font-size:25px;
-    display:block;
-    margin-bottom:12px;
+.action-icon {
+    width:45px;
+    height:45px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    font-size:22px;
+    margin-bottom:13px;
+}
+
+.add-icon {
+    background:#e1f8ee;
+    color:#0b9a66;
+}
+
+.use-icon {
+    background:#fff0df;
+    color:#dc852c;
+}
+
+.due-icon {
+    background:#fff0e9;
+    color:#e06b3d;
+}
+
+.pay-icon {
+    background:#e5efff;
+    color:#3479d3;
 }
 
 .action strong {
+    display:block;
     font-size:15px;
+    color:#263449;
 }
 
 .action small {
     display:block;
-    color:#8e9bb0;
     margin-top:6px;
+    color:#8994a5;
     font-size:12px;
 }
-
-.action.add {border-bottom:3px solid #29c99d;}
-.action.use {border-bottom:3px solid #ec9a48;}
-.action.due {border-bottom:3px solid #e46d6d;}
-.action.pay {border-bottom:3px solid #559df0;}
 
 /* HISTORY */
 
 .history-section {
     margin-top:32px;
+    padding-bottom:25px;
 }
 
 .history-heading {
@@ -238,13 +311,16 @@ body {
 .history-heading button {
     background:none;
     border:0;
-    color:#35d9ad;
+    color:#2878d0;
+    font-size:13px;
+    font-weight:bold;
     cursor:pointer;
 }
 
 .history-list {
-    background:#17243a;
-    border-radius:16px;
+    background:white;
+    border:1px solid #e8edf3;
+    border-radius:17px;
     overflow:hidden;
 }
 
@@ -252,59 +328,66 @@ body {
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:17px 15px;
-    border-bottom:1px solid #29374b;
     gap:10px;
+    padding:16px 13px;
+    border-bottom:1px solid #edf0f4;
 }
 
 .history-item:last-child {
-    border-bottom:none;
+    border-bottom:0;
 }
 
 .history-left {
     display:flex;
     align-items:center;
-    gap:12px;
+    gap:11px;
     min-width:0;
 }
 
 .history-icon {
-    width:42px;
-    height:42px;
-    border-radius:12px;
+    flex-shrink:0;
+    width:43px;
+    height:43px;
+    border-radius:13px;
     display:grid;
     place-items:center;
-    font-size:19px;
-    flex-shrink:0;
+    font-size:20px;
+}
+
+.history-info {
+    min-width:0;
 }
 
 .history-info strong {
     display:block;
-    font-size:14px;
+    font-size:13px;
+    color:#27354a;
+    overflow-wrap:anywhere;
 }
 
 .history-info small {
     display:block;
+    color:#99a2b1;
     margin-top:5px;
-    color:#8493a8;
     font-size:11px;
 }
 
 .history-amount {
     text-align:right;
-    font-size:14px;
+    font-size:13px;
     font-weight:bold;
     white-space:nowrap;
 }
 
-.positive {color:#39d6a5;}
-.negative {color:#ff9c79;}
-.due-color {color:#ffb46b;}
+.green {color:#0caa70;}
+.red {color:#e16b48;}
+.orange {color:#dc8a34;}
+.blue {color:#347bd0;}
 
 .empty {
-    padding:30px 15px;
+    padding:35px 15px;
     text-align:center;
-    color:#8290a5;
+    color:#99a2b1;
     font-size:13px;
 }
 
@@ -314,7 +397,7 @@ body {
     display:none;
     position:fixed;
     inset:0;
-    background:#000b;
+    background:#14203380;
     z-index:100;
     justify-content:center;
     align-items:center;
@@ -328,15 +411,15 @@ body {
 .modal {
     width:100%;
     max-width:400px;
-    background:#17243a;
-    border:1px solid #34445c;
-    border-radius:20px;
+    background:white;
+    border-radius:21px;
     padding:23px;
+    box-shadow:0 15px 50px #0002;
     animation:pop .2s ease;
 }
 
 @keyframes pop {
-    from {transform:scale(.92);opacity:0;}
+    from {transform:scale(.93);opacity:0;}
     to {transform:scale(1);opacity:1;}
 }
 
@@ -344,19 +427,20 @@ body {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:23px;
+    margin-bottom:20px;
 }
 
 .modal-header h3 {
     font-size:19px;
+    color:#25334a;
 }
 
 .close-btn {
-    border:0;
-    background:#293950;
-    color:white;
     width:32px;
     height:32px;
+    background:#f0f3f7;
+    color:#354258;
+    border:0;
     border-radius:9px;
     font-size:20px;
     cursor:pointer;
@@ -364,49 +448,54 @@ body {
 
 label {
     display:block;
-    font-size:13px;
-    color:#aebbd0;
     margin:15px 0 8px;
+    font-size:13px;
+    color:#5e6a7c;
 }
 
-input,select {
+input {
     width:100%;
     padding:14px;
-    border:1px solid #35445b;
+    border:1px solid #dce3ec;
+    background:#f9fbfd;
     border-radius:11px;
     outline:none;
-    background:#0d192b;
-    color:white;
     font-size:15px;
+    color:#172033;
 }
 
-input:focus,select:focus {
-    border-color:#28d5a8;
+input:focus {
+    border-color:#2878d0;
+}
+
+.modal-note {
+    margin-top:12px;
+    font-size:12px;
+    color:#8793a5;
+    line-height:1.5;
 }
 
 .submit-btn {
     width:100%;
     padding:15px;
-    margin-top:23px;
+    margin-top:22px;
     border:0;
     border-radius:12px;
-    background:#23c99c;
-    color:#061a19;
-    font-size:16px;
+    background:#2478d0;
+    color:white;
     font-weight:bold;
+    font-size:15px;
     cursor:pointer;
 }
 
-.note {
-    font-size:11px;
-    color:#8e9db1;
-    margin-top:10px;
-    line-height:1.5;
+.submit-btn:active {
+    transform:scale(.98);
 }
 
 @media(max-width:360px) {
-    .wallet-card .amount {font-size:30px;}
     .container {padding:15px;}
+    .card-amount {font-size:31px;}
+    .slider {height:200px;}
 }
 </style>
 </head>
@@ -417,115 +506,151 @@ input:focus,select:focus {
 
     <!-- HEADER -->
 
-    <div class="header">
+    <header class="header">
 
         <div>
             <h2>My Wallet</h2>
-            <p>Manage your personal money</p>
+            <p>Manage your money easily</p>
         </div>
 
         <button class="menu-btn" onclick="toggleMenu()">⋮</button>
 
         <div class="menu-popup" id="menuPopup">
+
             <button onclick="openModal('add')">➕ Add Money</button>
-            <button onclick="openModal('use')">➖ Use Money</button>
+            <button onclick="openModal('use')">💸 Use Money</button>
             <button onclick="openModal('due')">⚠️ Add Due</button>
             <button onclick="openModal('pay')">💳 Pay Due</button>
             <button onclick="resetWallet()">🔄 Reset Demo Data</button>
             <button onclick="location.href='index.html'">🏠 Home</button>
-        </div>
-
-    </div>
-
-    <!-- BALANCE CARDS -->
-
-    <div class="cards-area">
-
-        <div class="wallet-card balance-card active"
-        id="balanceCard" onclick="selectCard('balance')">
-
-            <h3>💳 My Balance</h3>
-            <div class="amount" id="balanceAmount">৳ 0.00</div>
-            <div class="card-bottom">AVAILABLE MONEY</div>
 
         </div>
 
-        <div class="wallet-card due-card second"
-        id="dueCard" onclick="selectCard('due')">
+    </header>
 
-            <h3>⚠️ My Due</h3>
-            <div class="amount" id="dueAmount">৳ 0.00</div>
-            <div class="card-bottom">TOTAL OUTSTANDING DUE</div>
+    <!-- SLIDING CARDS -->
+
+    <section class="slider-section">
+
+        <div class="slider" id="slider">
+
+            <div class="slide balance-slide active" data-index="0">
+
+                <div class="card-top">
+                    <div class="card-label">My Balance</div>
+                    <div class="card-icon">💳</div>
+                </div>
+
+                <div class="card-amount" id="balanceAmount">৳ 0.00</div>
+
+                <div class="card-bottom">
+                    <span>AVAILABLE BALANCE</span>
+                    <span>01 / 03</span>
+                </div>
+
+            </div>
+
+            <div class="slide due-slide next" data-index="1">
+
+                <div class="card-top">
+                    <div class="card-label">My Due</div>
+                    <div class="card-icon">⚠️</div>
+                </div>
+
+                <div class="card-amount" id="dueAmount">৳ 0.00</div>
+
+                <div class="card-bottom">
+                    <span>TOTAL OUTSTANDING DUE</span>
+                    <span>02 / 03</span>
+                </div>
+
+            </div>
+
+            <div class="slide used-slide" data-index="2">
+
+                <div class="card-top">
+                    <div class="card-label">Total Used</div>
+                    <div class="card-icon">📊</div>
+                </div>
+
+                <div class="card-amount" id="usedAmount">৳ 0.00</div>
+
+                <div class="card-bottom">
+                    <span>TOTAL EXPENSE</span>
+                    <span>03 / 03</span>
+                </div>
+
+            </div>
 
         </div>
 
-        <div class="wallet-card used-card third"
-        id="usedCard" onclick="selectCard('used')">
-
-            <h3>📊 Total Used</h3>
-            <div class="amount" id="usedAmount">৳ 0.00</div>
-            <div class="card-bottom">TOTAL MONEY USED</div>
-
+        <div class="slider-dots">
+            <button class="dot active" onclick="goToSlide(0)"></button>
+            <button class="dot" onclick="goToSlide(1)"></button>
+            <button class="dot" onclick="goToSlide(2)"></button>
         </div>
 
-    </div>
-
-    <div class="card-hint">Tap a card to bring it to front</div>
+    </section>
 
     <!-- ACTIONS -->
 
-    <h3 class="section-title" style="margin-top:30px;">
-        Money Management
-    </h3>
+    <section class="actions-section">
 
-    <div class="actions">
+        <h3 class="section-title">Money Management</h3>
 
-        <button class="action add" onclick="openModal('add')">
-            <span class="emoji">➕</span>
-            <strong>Add Money</strong>
-            <small>Add payment to balance</small>
-        </button>
+        <div class="actions">
 
-        <button class="action use" onclick="openModal('use')">
-            <span class="emoji">💸</span>
-            <strong>Use Money</strong>
-            <small>Record your expenses</small>
-        </button>
+            <button class="action" onclick="openModal('add')">
+                <span class="action-icon add-icon">➕</span>
+                <strong>Add Money</strong>
+                <small>Add payment to balance</small>
+            </button>
 
-        <button class="action due" onclick="openModal('due')">
-            <span class="emoji">⚠️</span>
-            <strong>Add Due</strong>
-            <small>Add outstanding amount</small>
-        </button>
+            <button class="action" onclick="openModal('use')">
+                <span class="action-icon use-icon">💸</span>
+                <strong>Use Money</strong>
+                <small>Record your expenses</small>
+            </button>
 
-        <button class="action pay" onclick="openModal('pay')">
-            <span class="emoji">💳</span>
-            <strong>Pay Due</strong>
-            <small>Reduce your due amount</small>
-        </button>
+            <button class="action" onclick="openModal('due')">
+                <span class="action-icon due-icon">⚠️</span>
+                <strong>Add Due</strong>
+                <small>Add outstanding due</small>
+            </button>
 
-    </div>
+            <button class="action" onclick="openModal('pay')">
+                <span class="action-icon pay-icon">💳</span>
+                <strong>Pay Due</strong>
+                <small>Pay your outstanding due</small>
+            </button>
+
+        </div>
+
+    </section>
 
     <!-- HISTORY -->
 
-    <div class="history-section">
+    <section class="history-section">
 
         <div class="history-heading">
-            <h3 class="section-title" style="margin:0;">
+            <h3 class="section-title" style="margin:0">
                 Transaction History
             </h3>
-            <button onclick="showAllHistory()">View All</button>
+
+            <button onclick="toggleHistory()" id="historyToggle">
+                View All
+            </button>
         </div>
 
         <div class="history-list" id="historyList">
-            <div class="empty">No transaction yet</div>
+            <div class="empty">No transactions yet</div>
         </div>
 
-    </div>
+    </section>
 
 </div>
 
-<!-- MODAL -->
+<!-- TRANSACTION MODAL -->
 
 <div class="overlay" id="overlay">
 
@@ -552,11 +677,11 @@ input:focus,select:focus {
             <input
                 type="text"
                 id="descriptionInput"
-                placeholder="Enter description"
+                placeholder="Enter details"
                 maxlength="100"
             >
 
-            <div class="note" id="modalNote"></div>
+            <div class="modal-note" id="modalNote"></div>
 
             <button class="submit-btn" type="submit">
                 Confirm Transaction
@@ -574,13 +699,14 @@ input:focus,select:focus {
 
 const STORAGE_KEY = "personalWalletDemoV1";
 
-let wallet = loadWallet();
-
 function loadWallet() {
+
     try {
+
         const saved = localStorage.getItem(STORAGE_KEY);
 
         if(saved) {
+
             const data = JSON.parse(saved);
 
             if(
@@ -589,7 +715,9 @@ function loadWallet() {
                 typeof data.used === "number" &&
                 Array.isArray(data.history)
             ) return data;
+
         }
+
     } catch(e) {}
 
     return {
@@ -598,32 +726,43 @@ function loadWallet() {
         used:0,
         history:[]
     };
+
 }
 
+let wallet = loadWallet();
+
 function saveWallet() {
+
     try {
+
         localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify(wallet)
         );
+
     } catch(e) {
-        alert("Browser storage failed. Please check browser settings.");
+
+        alert("Unable to save data in browser.");
+
     }
+
 }
 
-/* MONEY FORMAT */
+/* FORMAT */
 
-function money(value) {
-    return "৳ " + Number(value).toLocaleString(
+function money(amount) {
+
+    return "৳ " + Number(amount).toLocaleString(
         "en-IN",
         {
             minimumFractionDigits:2,
             maximumFractionDigits:2
         }
     );
+
 }
 
-/* UPDATE DASHBOARD */
+/* UPDATE */
 
 function updateDashboard() {
 
@@ -637,46 +776,80 @@ function updateDashboard() {
         money(wallet.used);
 
     renderHistory();
+
 }
 
-/* CARD SWITCH */
+/* SLIDER */
 
-function selectCard(type) {
+let currentSlide = 0;
 
-    const cards = [
-        document.getElementById("balanceCard"),
-        document.getElementById("dueCard"),
-        document.getElementById("usedCard")
-    ];
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
 
-    let order = {
-        balance:0,
-        due:1,
-        used:2
-    };
+function goToSlide(index) {
 
-    let selected = order[type];
+    currentSlide = (index + slides.length) % slides.length;
 
-    cards.forEach((card,index) => {
+    slides.forEach((slide,i) => {
 
-        card.classList.remove(
-            "active","second","third"
-        );
+        slide.classList.remove("active","prev","next");
 
-        let position = (index - selected + 3) % 3;
+        if(i === currentSlide) {
+            slide.classList.add("active");
+        }
 
-        if(position === 0) card.classList.add("active");
-        if(position === 1) card.classList.add("second");
-        if(position === 2) card.classList.add("third");
+        else if(i === (currentSlide - 1 + slides.length) % slides.length) {
+            slide.classList.add("prev");
+        }
+
+        else {
+            slide.classList.add("next");
+        }
 
     });
+
+    dots.forEach((dot,i) => {
+        dot.classList.toggle("active",i === currentSlide);
+    });
+
 }
+
+const slider = document.getElementById("slider");
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+slider.addEventListener("touchstart",function(e) {
+
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+
+},{passive:true});
+
+slider.addEventListener("touchend",function(e) {
+
+    const diffX = e.changedTouches[0].clientX - touchStartX;
+    const diffY = e.changedTouches[0].clientY - touchStartY;
+
+    if(Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+
+        if(diffX < 0) {
+            goToSlide(currentSlide + 1);
+        } else {
+            goToSlide(currentSlide - 1);
+        }
+
+    }
+
+},{passive:true});
 
 /* MENU */
 
 function toggleMenu() {
+
     document.getElementById("menuPopup")
         .classList.toggle("show");
+
 }
 
 document.addEventListener("click",function(e) {
@@ -685,8 +858,10 @@ document.addEventListener("click",function(e) {
         !e.target.closest(".menu-btn") &&
         !e.target.closest(".menu-popup")
     ) {
+
         document.getElementById("menuPopup")
             .classList.remove("show");
+
     }
 
 });
@@ -695,23 +870,28 @@ document.addEventListener("click",function(e) {
 
 let currentAction = "";
 
-const actionDetails = {
+const details = {
+
     add:{
         title:"Add Money / Payment",
-        note:"This payment will be added to your available balance."
+        note:"Payment received will be added to your available balance."
     },
+
     use:{
         title:"Use Money / Expense",
-        note:"Available balance will be used first. Any extra amount will automatically become Due."
+        note:"Available balance will be used first. Extra expense will automatically be added to Due."
     },
+
     due:{
         title:"Add Due",
-        note:"This amount will be added to your total outstanding Due."
+        note:"The amount will be added to your outstanding Due."
     },
+
     pay:{
         title:"Pay Due",
-        note:"This amount will be deducted from your Due. It will not increase your balance."
+        note:"The payment will reduce your outstanding Due. It will not increase your balance."
     }
+
 };
 
 function openModal(type) {
@@ -722,12 +902,13 @@ function openModal(type) {
         .classList.remove("show");
 
     document.getElementById("modalTitle").textContent =
-        actionDetails[type].title;
+        details[type].title;
 
     document.getElementById("modalNote").textContent =
-        actionDetails[type].note;
+        details[type].note;
 
     document.getElementById("amountInput").value = "";
+
     document.getElementById("descriptionInput").value = "";
 
     document.getElementById("overlay").classList.add("show");
@@ -735,15 +916,19 @@ function openModal(type) {
 }
 
 function closeModal() {
+
     document.getElementById("overlay")
         .classList.remove("show");
+
 }
 
 document.getElementById("overlay").addEventListener("click",function(e) {
+
     if(e.target === this) closeModal();
+
 });
 
-/* TRANSACTION FORM */
+/* TRANSACTIONS */
 
 document.getElementById("transactionForm")
 .addEventListener("submit",function(e) {
@@ -758,41 +943,47 @@ document.getElementById("transactionForm")
         document.getElementById("descriptionInput").value.trim();
 
     if(!Number.isFinite(amount) || amount <= 0) {
-        alert("Please enter a valid amount.");
+
+        alert("Enter a valid amount.");
         return;
+
     }
 
-    let title = "";
-    let icon = "";
-    let color = "";
-    let actualAmount = amount;
+    let transaction = {
+        type:currentAction,
+        amount:amount,
+        description:description,
+        date:new Date().toISOString()
+    };
 
     if(currentAction === "add") {
 
         wallet.balance += amount;
 
-        title = "Payment / Money Added";
-        icon = "➕";
-        color = "positive";
+        transaction.title = "Payment Received";
+        transaction.icon = "💰";
+        transaction.color = "green";
+        transaction.sign = "+";
 
     }
 
     else if(currentAction === "use") {
 
-        wallet.used += amount;
-
-        let available = Math.min(wallet.balance,amount);
-        let shortfall = amount - available;
+        const available = Math.min(wallet.balance,amount);
+        const shortfall = amount - available;
 
         wallet.balance -= available;
+        wallet.used += amount;
 
         if(shortfall > 0) {
             wallet.due += shortfall;
         }
 
-        title = "Money Used / Expense";
-        icon = "💸";
-        color = "negative";
+        transaction.title = "Expense / Money Used";
+        transaction.icon = "🛒";
+        transaction.color = "red";
+        transaction.sign = "-";
+        transaction.shortfall = shortfall;
 
     }
 
@@ -800,44 +991,39 @@ document.getElementById("transactionForm")
 
         wallet.due += amount;
 
-        title = "Due Added";
-        icon = "⚠️";
-        color = "due-color";
+        transaction.title = "Due Added";
+        transaction.icon = "⚠️";
+        transaction.color = "orange";
+        transaction.sign = "+";
 
     }
 
     else if(currentAction === "pay") {
 
         if(wallet.due <= 0) {
-            alert("You have no outstanding Due.");
+
+            alert("No outstanding Due.");
             return;
+
         }
 
         if(amount > wallet.due) {
-            alert("Payment cannot be greater than your Due.");
+
+            alert("Payment cannot exceed the total Due.");
             return;
+
         }
 
         wallet.due -= amount;
 
-        title = "Due Payment";
-        icon = "💳";
-        color = "positive";
+        transaction.title = "Due Payment";
+        transaction.icon = "💳";
+        transaction.color = "blue";
+        transaction.sign = "-";
 
     }
 
-    wallet.history.unshift({
-
-        id:Date.now() + Math.random(),
-        type:currentAction,
-        title:title,
-        description:description || title,
-        amount:actualAmount,
-        icon:icon,
-        color:color,
-        date:new Date().toISOString()
-
-    });
+    wallet.history.unshift(transaction);
 
     saveWallet();
     updateDashboard();
@@ -847,7 +1033,7 @@ document.getElementById("transactionForm")
 
 /* HISTORY */
 
-let showFullHistory = false;
+let fullHistory = false;
 
 function renderHistory() {
 
@@ -855,28 +1041,30 @@ function renderHistory() {
 
     list.innerHTML = "";
 
-    const items = showFullHistory
+    const items = fullHistory
         ? wallet.history
         : wallet.history.slice(0,8);
 
     if(items.length === 0) {
 
         list.innerHTML =
-            '<div class="empty">No transaction yet</div>';
+            '<div class="empty">📋 No transactions yet</div>';
 
         return;
+
     }
 
     items.forEach(item => {
 
         const date = new Date(item.date);
 
-        const dateText = date.toLocaleDateString(
-            "en-GB"
-        ) + " • " + date.toLocaleTimeString(
-            "en-US",
-            {hour:"2-digit",minute:"2-digit"}
-        );
+        const dateText =
+            date.toLocaleDateString("en-GB") +
+            " • " +
+            date.toLocaleTimeString(
+                "en-US",
+                {hour:"2-digit",minute:"2-digit"}
+            );
 
         const row = document.createElement("div");
         row.className = "history-item";
@@ -884,36 +1072,35 @@ function renderHistory() {
         const left = document.createElement("div");
         left.className = "history-left";
 
-        const iconBox = document.createElement("div");
-        iconBox.className = "history-icon";
-        iconBox.style.background =
-            item.type === "add" ? "#174e3e" :
-            item.type === "due" ? "#513b27" :
-            item.type === "pay" ? "#183e61" :
-            "#51352b";
+        const icon = document.createElement("div");
+        icon.className = "history-icon";
+        icon.textContent = item.icon;
 
-        iconBox.textContent = item.icon;
+        const iconBackground = {
+            add:"#e1f8ee",
+            use:"#fff0df",
+            due:"#fff0e9",
+            pay:"#e5efff"
+        };
+
+        icon.style.background =
+            iconBackground[item.type] || "#edf0f5";
 
         const info = document.createElement("div");
         info.className = "history-info";
 
         const title = document.createElement("strong");
-        title.textContent = item.description;
+        title.textContent = item.description || item.title;
 
         const dateElement = document.createElement("small");
-        dateElement.textContent = dateText;
+        dateElement.textContent = item.title + " • " + dateText;
 
         info.append(title,dateElement);
-        left.append(iconBox,info);
+        left.append(icon,info);
 
         const amount = document.createElement("div");
         amount.className = "history-amount " + item.color;
-
-        const sign = item.type === "add" ? "+" :
-                     item.type === "pay" ? "-" :
-                     item.type === "due" ? "+" : "-";
-
-        amount.textContent = sign + money(item.amount);
+        amount.textContent = item.sign + money(item.amount);
 
         row.append(left,amount);
         list.appendChild(row);
@@ -922,12 +1109,12 @@ function renderHistory() {
 
 }
 
-function showAllHistory() {
+function toggleHistory() {
 
-    showFullHistory = !showFullHistory;
+    fullHistory = !fullHistory;
 
-    document.querySelector(".history-heading button")
-        .textContent = showFullHistory ? "Show Less" : "View All";
+    document.getElementById("historyToggle").textContent =
+        fullHistory ? "Show Less" : "View All";
 
     renderHistory();
 
@@ -940,11 +1127,9 @@ function resetWallet() {
     document.getElementById("menuPopup")
         .classList.remove("show");
 
-    const confirmReset = confirm(
-        "Are you sure? All demo wallet data and history will be deleted."
-    );
-
-    if(!confirmReset) return;
+    if(!confirm("Delete all wallet demo data and history?")) {
+        return;
+    }
 
     wallet = {
         balance:0,
@@ -953,20 +1138,21 @@ function resetWallet() {
         history:[]
     };
 
-    showFullHistory = false;
+    fullHistory = false;
 
-    document.querySelector(".history-heading button")
-        .textContent = "View All";
+    document.getElementById("historyToggle").textContent =
+        "View All";
 
     saveWallet();
     updateDashboard();
-    selectCard("balance");
+    goToSlide(0);
 
 }
 
-/* INITIALIZE */
+/* START */
 
 updateDashboard();
+goToSlide(0);
 
 </script>
 
